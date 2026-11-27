@@ -249,7 +249,7 @@ html:lang(en) .section-heading h2 { font-family: var(--font-latin); }
 
 @media (max-width: 940px) {
   .app { grid-template-columns: minmax(0, .9fr) minmax(0, 1.55fr) auto; gap: 16px; }
-  .release { grid-template-columns: minmax(75px, 1fr) 56px minmax(76px, .9fr) auto; gap: 4px; }
+  .release { grid-template-columns: minmax(0, 1fr) 56px max-content max-content; gap: 6px; }
   .hero { min-height: 450px; }
 }
 
@@ -274,7 +274,7 @@ html:lang(en) .section-heading h2 { font-family: var(--font-latin); }
   .app-info { grid-column: 1; }
   .official { grid-column: 2; grid-row: 1; }
   .downloads { grid-column: 1 / -1; }
-  .release { grid-template-columns: minmax(80px, 1.25fr) minmax(40px, .58fr) minmax(73px, 1fr) auto; gap: 4px; padding-inline: 4px; }
+  .release { grid-template-columns: minmax(0, 1fr) minmax(49px, .58fr) max-content max-content; padding-inline: 4px; }
   .focus { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .footer { gap: 16px; min-height: 96px; }
 }
