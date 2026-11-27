@@ -24,6 +24,8 @@ const translations = {
   chemSite: 'WA Chem website',
   scoreSite: 'WA Score website',
   ddSite: 'WA DD website',
+  focusTitle: 'Technical focus',
+  focusCopy: 'I work on AI platforms, computational drug discovery, and scientific software, with a focus on making models and workflows easier to use.',
   top: 'Back to top',
 };
 

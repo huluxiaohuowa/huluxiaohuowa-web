@@ -229,6 +229,16 @@ html:lang(en) .section-heading h2 { font-family: var(--font-latin); }
 .official { display: flex; align-items: center; gap: 8px; padding: 8px 4px; font-weight: 700; white-space: nowrap; }
 .official svg { width: 24px; height: 24px; stroke: var(--accent); stroke-width: 1.7; fill: none; transition: transform 180ms var(--ease-out); }
 .official:hover svg { transform: translateX(4px); }
+.focus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  align-items: baseline;
+  gap: clamp(16px, 3.2vw, 44px);
+  padding-block: clamp(28px, 4.8vw, 56px);
+  border-bottom: 1px solid var(--rule);
+}
+.focus h2 { font-size: clamp(22px, 2.5vw, 36px); line-height: 1.18; letter-spacing: -.04em; }
+.focus p { max-width: 52ch; color: var(--muted); }
 .footer { display: flex; align-items: center; gap: 24px; min-height: 112px; color: var(--muted); font-size: 14px; }
 .footer-brand { margin-inline-end: auto; color: var(--ink); }
 
@@ -259,6 +269,7 @@ html:lang(en) .section-heading h2 { font-family: var(--font-latin); }
   .official { grid-column: 2; grid-row: 1; }
   .downloads { grid-column: 1 / -1; }
   .release { grid-template-columns: minmax(80px, 1.25fr) minmax(40px, .58fr) minmax(73px, 1fr) auto; gap: 4px; padding-inline: 4px; }
+  .focus { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .footer { gap: 16px; min-height: 96px; }
 }
 
