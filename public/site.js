@@ -1,11 +1,8 @@
 const translations = {
   skip: 'Skip to apps',
-  brand: 'huluxiaohuowa',
   nav: 'Main navigation',
   appsNav: 'Apps',
-  heroOne: 'huluxiaohuowa',
-  heroTwo: '',
-  heroLine: 'I build tools I want to use, from Chinese typing to coding and music notation.',
+  heroLine: 'A few apps I’ve built.',
   browse: 'Browse apps',
   profile: 'My CNB',
   catalog: 'Apps & downloads',
@@ -62,7 +59,7 @@ function showReleases() {
 function setLanguage(next) {
   language = next === 'en' ? 'en' : 'zh';
   document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
-  document.title = language === 'en' ? 'huluxiaohuowa | Apps & downloads' : '葫芦小火娃 | 个人主页';
+  document.title = language === 'en' ? 'huluxiaohuowa | Apps & downloads' : 'huluxiaohuowa | 个人应用';
   for (const [node, chinese] of textNodes) {
     node.textContent = language === 'en' ? translations[node.dataset.i18n] : chinese;
   }
