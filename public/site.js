@@ -8,33 +8,42 @@ const translations = {
   explore: 'Explore research',
   researchTitle: 'Published research',
   fingerprintTitle: 'How does a computer read a molecule?',
-  fingerprintIntro: 'Fingerprints encode structural fragments as features. Models learn how those features relate to properties using labeled examples.',
+  fingerprintIntro: 'Molecular fingerprints encode local structure for search, comparison, and machine learning. Chemical structures also support property estimates.',
   fingerprintSteps: 'Molecular representation diagram steps',
   moleculeStep: 'Structure',
   encodeStep: 'Fingerprint',
   predictStep: 'Prediction',
-  moleculeDetail: 'Atoms and bonds form a graph. Its local fragments can help describe the molecule.',
-  encodeDetail: 'Map local structures to feature bits so molecules can be compared and processed in batches.',
-  predictDetail: 'The model estimates a property of a candidate molecule. Its predictions need to be tested on independent data.',
+  moleculeDetail: 'Aspirin illustrates how a 2D structure shows an aromatic ring, a carboxylic acid, and an ester.',
+  encodeDetail: 'A Morgan fingerprint maps local atomic environments from the entire molecule to feature bits.',
+  predictDetail: 'For an example of a property estimate, cLogP describes how a compound partitions between octanol and water. The value shown is calculated with a fragment contribution model.',
   screenTitle: 'From 3D clues to candidate molecules',
   screenIntro: 'A pharmacophore captures the spatial features relevant to binding. Screening narrows the search before structural evaluation.',
   screenSteps: 'Structure-based screening diagram steps',
   featuresStep: 'Pharmacophore',
   screenStep: 'Virtual screening',
   dockStep: 'Assessment',
-  featuresDetail: 'Represent interaction features such as hydrogen bonding and hydrophobic contacts, along with their spatial arrangement.',
-  screenDetail: 'Compare molecular conformations against the 3D features to narrow the set of candidates.',
-  dockDetail: 'Use molecular docking to examine possible binding poses and prioritize candidates for experimental follow-up.',
+  featuresDetail: 'In the carbonic anhydrase II complex, interactions involving acetazolamide and a zinc ion illustrate the spatial clues available from a known structure.',
+  screenDetail: 'A virtual screen narrows a library by matching 3D features. These example structures show differences in scaffolds and nitrogen- and oxygen-containing groups.',
+  dockDetail: 'Zoom into the known binding pocket to see acetazolamide and nearby atoms. An experimental structure gives a reference for predicted binding poses.',
+  'aspirin-structure': 'A 2D aspirin structure with an aromatic ring, a carboxylic acid, and an ester.',
+  'aspirin-fingerprint': 'The aromatic ring is highlighted next to the Morgan fingerprint calculated from the entire aspirin molecule.',
+  'aspirin-property': 'Aspirin structure beside a calculated cLogP estimate of 1.31.',
+  'protein-pharmacophore': 'Human carbonic anhydrase II ribbon diagram showing acetazolamide and the zinc ion.',
+  'candidate-screening': 'Three 2D small-molecule examples. Acetazolamide is highlighted in the middle.',
+  'ligand-binding-pocket': 'A close-up of the crystal structure showing acetazolamide, zinc, and nearby protein atoms.',
+  'design-scaffold': 'The aromatic scaffold is highlighted and extracted from the aspirin structure.',
+  'design-candidates': 'Three small molecules with the same aromatic scaffold and different substituents.',
+  'design-iteration': 'Two molecules with the same scaffold and arrows that represent evaluation and iteration.',
   publicationLink: 'View publications on ORCID',
-  workflowTitle: 'Making computational methods usable',
-  workflowIntro: 'From cheminformatics, docking, and molecular dynamics to model inference and workflow orchestration, I focus on making methods easier to run, reuse, and review.',
-  workflowSteps: 'Scientific computing workflow diagram steps',
-  inputStep: 'Prepare inputs',
-  computeStep: 'Run tasks',
-  resultStep: 'Review outputs',
-  inputDetail: 'Prepare protein, ligand, or tabular data and identify the inputs each calculation needs.',
-  computeDetail: 'Organize model inference, docking, or simulation into repeatable tasks.',
-  resultDetail: 'Keep parameters, logs, and outputs together so results from different conditions can be compared.',
+  workflowTitle: 'Molecular generation and design algorithms',
+  workflowIntro: 'I have developed algorithms for molecular generation and design, exploring how to propose candidates under structural and property constraints and refine them using property predictions, docking, and molecular dynamics.',
+  workflowSteps: 'Molecular design algorithm steps',
+  inputStep: 'Set constraints',
+  computeStep: 'Generate candidates',
+  resultStep: 'Evaluate and iterate',
+  inputDetail: 'Choose a scaffold to retain, such as this aromatic ring, and define the properties candidates should meet.',
+  computeDetail: 'Vary connections or substituents while retaining the scaffold to propose structurally distinct candidates.',
+  resultDetail: 'Compare candidate properties and structures, identify what needs to improve, and feed revised constraints into the next design round.',
   catalog: 'Apps & downloads',
   wubiName: 'WA Wubi',
   wubiAbout: 'A Wubi Chinese input method for Mac and iPhone.',
@@ -60,6 +69,7 @@ const textNodes = [...document.querySelectorAll('[data-i18n]')].map(node => [nod
 const ariaNodes = [...document.querySelectorAll('[data-i18n-aria]')].map(node => [
   node, node.getAttribute('aria-label'),
 ]);
+const imageAlts = [...document.querySelectorAll('[data-i18n-alt]')].map(image => [image, image.alt]);
 const languageButtons = [...document.querySelectorAll('[data-language]')];
 let language = 'zh';
 let releases = {};
@@ -95,6 +105,9 @@ function setLanguage(next) {
   for (const [node, chinese] of ariaNodes) {
     node.setAttribute('aria-label', language === 'en' ? translations[node.dataset.i18nAria] : chinese);
   }
+  for (const [image, chinese] of imageAlts) {
+    image.alt = language === 'en' ? translations[image.dataset.i18nAlt] : chinese;
+  }
   for (const button of languageButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.language === language));
   }
@@ -128,10 +141,7 @@ for (const demo of document.querySelectorAll('[data-demo]')) {
 
   function selectStep(step) {
     buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === step)));
-    nodes.forEach((node, index) => {
-      node.classList.toggle('is-active', index === step);
-      node.classList.toggle('is-past', index < step);
-    });
+    nodes.forEach((node, index) => { node.hidden = index !== step; });
     details.forEach((detail, index) => { detail.hidden = index !== step; });
   }
 

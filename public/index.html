@@ -9,8 +9,8 @@
   <link rel="icon" href="./assets/gourd.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="./assets/gourd.png">
   <link rel="preload" href="./assets/title.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=20261127-flow-fix">
-  <script type="module" src="./site.js?v=20261127-flow-fix"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261128-research">
+  <script type="module" src="./site.js?v=20261128-research"></script>
   <title>huluxiaohuowa | 个人应用与研究</title>
 </head>
 <body id="top">
@@ -64,14 +64,12 @@
       <div class="research-grid">
         <article class="research-story">
           <h3 data-i18n="fingerprintTitle">计算机怎么读分子？</h3>
-          <p data-i18n="fingerprintIntro">分子指纹把结构片段编码为一组特征，模型再从已标注的样本中学习结构与性质的关系。</p>
+          <p data-i18n="fingerprintIntro">分子指纹编码局部结构，可用于检索、比较和机器学习。化学结构也能用来估计分子性质。</p>
           <figure class="demo demo-fingerprint" data-demo>
-            <div class="demo-stage" aria-hidden="true">
-              <div class="diagram">
-                <div class="diagram-node" data-node="0"><div class="glyph molecule"><i></i><i></i><i></i></div></div>
-                <div class="diagram-node" data-node="1"><div class="glyph fingerprint"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-                <div class="diagram-node" data-node="2"><div class="glyph predictor"><i></i><i></i><i></i><i></i></div></div>
-              </div>
+            <div class="demo-stage">
+              <img class="science-plate" data-node="0" src="./assets/research/aspirin-structure.webp" width="1080" height="510" loading="lazy" decoding="async" data-i18n-alt="aspirin-structure" alt="阿司匹林的二维结构式，标出苯环、羧基和酯基。">
+              <img class="science-plate" data-node="1" src="./assets/research/aspirin-fingerprint.webp" width="1080" height="510" loading="lazy" decoding="async" data-i18n-alt="aspirin-fingerprint" alt="高亮阿司匹林的芳香环，旁边是从完整分子计算得到的 Morgan 指纹位图。" hidden>
+              <img class="science-plate" data-node="2" src="./assets/research/aspirin-property.webp" width="1080" height="510" loading="lazy" decoding="async" data-i18n-alt="aspirin-property" alt="阿司匹林结构与一个计算性质示例，cLogP 估计值为 1.31。" hidden>
             </div>
             <div class="demo-controls" role="group" aria-label="分子表示示意图步骤" data-i18n-aria="fingerprintSteps">
               <button type="button" aria-pressed="true" data-step="0" data-i18n="moleculeStep">分子结构</button>
@@ -79,9 +77,9 @@
               <button type="button" aria-pressed="false" data-step="2" data-i18n="predictStep">性质预测</button>
             </div>
             <figcaption aria-live="polite">
-              <span data-detail="0" data-i18n="moleculeDetail">原子与化学键构成结构图，局部片段可用来描述分子。</span>
-              <span data-detail="1" data-i18n="encodeDetail">把局部结构映射到特征位，便于比较和批量处理分子。</span>
-              <span data-detail="2" data-i18n="predictDetail">模型估计候选分子的性质，预测能力需要在独立数据上检验。</span>
+              <span data-detail="0" data-i18n="moleculeDetail">以阿司匹林为例。二维结构式可以直接看出苯环、羧基和酯基。</span>
+              <span data-detail="1" data-i18n="encodeDetail">对整张结构图计算 Morgan 指纹，将局部原子环境映射到一组特征位。</span>
+              <span data-detail="2" data-i18n="predictDetail">以脂水分配为例，cLogP 可由分子结构估计。图中数值来自片段贡献模型。</span>
             </figcaption>
           </figure>
         </article>
@@ -90,12 +88,10 @@
           <h3 data-i18n="screenTitle">从三维线索到候选分子</h3>
           <p data-i18n="screenIntro">药效团描述与结合有关的三维特征。筛选先缩小范围，再用结构信息评估候选分子。</p>
           <figure class="demo demo-screen" data-demo>
-            <div class="demo-stage" aria-hidden="true">
-              <div class="diagram">
-                <div class="diagram-node" data-node="0"><div class="glyph pharmacophore"><i></i><i></i><i></i></div></div>
-                <div class="diagram-node" data-node="1"><div class="glyph candidates"><i></i><i></i><i></i></div></div>
-                <div class="diagram-node" data-node="2"><div class="glyph docking"><i></i><i></i></div></div>
-              </div>
+            <div class="demo-stage">
+              <img class="science-plate" data-node="0" src="./assets/research/protein-pharmacophore.webp" width="1080" height="510" loading="lazy" decoding="async" data-i18n-alt="protein-pharmacophore" alt="人碳酸酐酶 II 的丝带结构，标出结合的乙酰唑胺和锌离子。">
+              <img class="science-plate" data-node="1" src="./assets/research/candidate-screening.webp" width="1080" height="510" loading="lazy" decoding="async" data-i18n-alt="candidate-screening" alt="三个可比较的小分子二维结构，中间高亮的是乙酰唑胺。" hidden>
+              <img class="science-plate" data-node="2" src="./assets/research/ligand-binding-pocket.webp" width="1080" height="510" loading="lazy" decoding="async" data-i18n-alt="ligand-binding-pocket" alt="已知复合物的口袋局部结构，呈现乙酰唑胺、锌离子和附近蛋白原子。" hidden>
             </div>
             <div class="demo-controls" role="group" aria-label="结构筛选示意图步骤" data-i18n-aria="screenSteps">
               <button type="button" aria-pressed="true" data-step="0" data-i18n="featuresStep">药效团</button>
@@ -103,9 +99,10 @@
               <button type="button" aria-pressed="false" data-step="2" data-i18n="dockStep">结构评估</button>
             </div>
             <figcaption aria-live="polite">
-              <span data-detail="0" data-i18n="featuresDetail">用氢键、疏水等相互作用特征及其空间分布描述结合线索。</span>
-              <span data-detail="1" data-i18n="screenDetail">比较分子构象与三维特征的匹配程度，缩小待评估范围。</span>
-              <span data-detail="2" data-i18n="dockDetail">用分子对接查看可能的结合姿势，为后续实验验证排序。</span>
+              <span data-detail="0" data-i18n="featuresDetail">以碳酸酐酶 II 复合物为例，从乙酰唑胺与锌离子等已知相互作用中提取空间线索。</span>
+              <span data-detail="1" data-i18n="screenDetail">按三维特征筛选分子库。图中并列展示三个结构示例，便于比较骨架和含氮、含氧基团。</span>
+              <span data-detail="2" data-i18n="dockDetail">放大已知结合口袋，观察乙酰唑胺的取向及附近原子。晶体结构可用来对照模型预测的姿势。</span>
+              <a class="figure-source" href="https://www.rcsb.org/structure/3HS4">PDB 3HS4</a>
             </figcaption>
           </figure>
         </article>
@@ -115,26 +112,24 @@
 
     <section class="workflow shell" aria-labelledby="workflow-title">
       <div class="workflow-copy" data-reveal>
-        <h2 id="workflow-title" data-i18n="workflowTitle">把计算方法做成科研工具</h2>
-        <p data-i18n="workflowIntro">从化学信息学、分子对接与动力学模拟，到模型推理和工作流编排，我关注怎样让这些方法更容易操作、复用和复查。</p>
+        <h2 id="workflow-title" data-i18n="workflowTitle">分子生成与设计算法</h2>
+        <p data-i18n="workflowIntro">我做过分子生成与设计算法，研究如何在结构和性质约束下提出候选分子，并结合性质预测、分子对接与动力学模拟进行评估和迭代。</p>
       </div>
       <figure class="demo demo-workflow" data-demo>
-        <div class="demo-stage" aria-hidden="true">
-          <div class="diagram">
-            <div class="diagram-node" data-node="0"><div class="glyph inputs"><i></i><i></i><i></i></div></div>
-            <div class="diagram-node" data-node="1"><div class="glyph compute"><i></i><i></i><i></i></div></div>
-            <div class="diagram-node" data-node="2"><div class="glyph outputs"><i></i><i></i><i></i></div></div>
-          </div>
+        <div class="demo-stage">
+          <img class="science-plate" data-node="0" src="./assets/research/design-scaffold.webp" width="1080" height="510" loading="lazy" decoding="async" data-i18n-alt="design-scaffold" alt="从阿司匹林的完整结构中高亮并提取芳香环骨架。">
+          <img class="science-plate" data-node="1" src="./assets/research/design-candidates.webp" width="1080" height="510" loading="lazy" decoding="async" data-i18n-alt="design-candidates" alt="三种共享芳香环骨架的小分子，取代基各不相同。" hidden>
+          <img class="science-plate" data-node="2" src="./assets/research/design-iteration.webp" width="1080" height="510" loading="lazy" decoding="async" data-i18n-alt="design-iteration" alt="两个共享骨架的分子结构，中间以双向箭头表示评估后再迭代。" hidden>
         </div>
-        <div class="demo-controls" role="group" aria-label="科研计算流程示意图步骤" data-i18n-aria="workflowSteps">
-          <button type="button" aria-pressed="true" data-step="0" data-i18n="inputStep">准备输入</button>
-          <button type="button" aria-pressed="false" data-step="1" data-i18n="computeStep">运行计算</button>
-          <button type="button" aria-pressed="false" data-step="2" data-i18n="resultStep">复查结果</button>
+        <div class="demo-controls" role="group" aria-label="分子设计算法示意图步骤" data-i18n-aria="workflowSteps">
+          <button type="button" aria-pressed="true" data-step="0" data-i18n="inputStep">设定约束</button>
+          <button type="button" aria-pressed="false" data-step="1" data-i18n="computeStep">生成候选</button>
+          <button type="button" aria-pressed="false" data-step="2" data-i18n="resultStep">评估迭代</button>
         </div>
         <figcaption aria-live="polite">
-          <span data-detail="0" data-i18n="inputDetail">整理蛋白、配体或表格数据，明确计算所需的输入。</span>
-          <span data-detail="1" data-i18n="computeDetail">将模型推理、对接或模拟编排成可重复执行的任务。</span>
-          <span data-detail="2" data-i18n="resultDetail">保留参数、日志与输出，方便比较不同条件下的结果。</span>
+          <span data-detail="0" data-i18n="inputDetail">以保留芳香环为例，先指定希望保留的骨架和候选需要满足的性质。</span>
+          <span data-detail="1" data-i18n="computeDetail">在同一骨架上改变连接方式或取代基，生成一组结构各异的候选。</span>
+          <span data-detail="2" data-i18n="resultDetail">比较候选的性质与结构，找出需要改进的位置，再将约束带回下一轮设计。</span>
         </figcaption>
       </figure>
     </section>
