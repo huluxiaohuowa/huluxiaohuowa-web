@@ -9,12 +9,12 @@
   <link rel="icon" href="./assets/gourd.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="./assets/gourd.png">
   <link rel="preload" href="./assets/title.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./site.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261127-flow-fix">
+  <script type="module" src="./site.js?v=20261127-flow-fix"></script>
   <title>huluxiaohuowa | 个人应用与研究</title>
 </head>
 <body id="top">
-  <canvas class="page-flow" aria-hidden="true"></canvas>
+  <canvas class="page-flow" aria-hidden="true" style="visibility: hidden"></canvas>
   <a class="skip-link" href="#apps" data-i18n="skip">跳到应用目录</a>
   <header class="mast shell">
     <a class="brand" href="#top">
@@ -139,7 +139,7 @@
       </figure>
     </section>
 
-    <section class="catalog shell" id="apps" aria-labelledby="catalog-title">
+    <section class="catalog shell" id="apps" aria-labelledby="catalog-title" tabindex="-1">
       <div class="section-heading" data-reveal>
         <h2 id="catalog-title" data-i18n="catalog">应用与下载</h2>
         <span aria-hidden="true"></span>

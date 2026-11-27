@@ -29,8 +29,8 @@
   --light-grid: #5e737814;
   --workflow-surface: #dfe5e5;
   --shadow: #25383e25;
-  --flow-line: #54717c29;
-  --flow-point: #49697570;
+  --flow-line: rgba(84, 113, 124, .16);
+  --flow-point: rgba(73, 105, 117, .44);
   --clear: transparent;
   --font-body: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-display: "Huowa Display", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -74,9 +74,10 @@ h1, h2 { text-wrap: balance; }
   padding: 8px 16px;
   background: var(--ink);
   color: var(--on-color);
-  transform: translateY(-180%);
+  clip-path: inset(50%);
+  pointer-events: none;
 }
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus-visible { clip-path: none; pointer-events: auto; }
 
 .mast { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); min-height: 78px; border-bottom: 1px solid var(--rule); }
 .brand, .footer-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; white-space: nowrap; }

@@ -214,9 +214,6 @@ for (const section of document.querySelectorAll('.app, .research-story, .workflo
 
 const canvas = document.querySelector('.page-flow');
 const ink = canvas.getContext('2d');
-const styles = getComputedStyle(canvas);
-const flowLine = styles.getPropertyValue('--flow-line').trim();
-const flowPoint = styles.getPropertyValue('--flow-point').trim();
 const flowCurves = [
   [[-.08, .25], [.48, .06], [.23, .92], [1.09, .72]],
   [[-.11, .81], [.31, .76], [.68, .08], [1.08, .25]],
@@ -224,6 +221,8 @@ const flowCurves = [
   [[.94, -.14], [1.03, .25], [.83, .56], [.93, 1.08]],
 ];
 let flowPaths = [];
+let flowLine = '';
+let flowPoint = '';
 let flowWidth = 0;
 let flowHeight = 0;
 let flowFrame = 0;
@@ -244,6 +243,7 @@ function curvePoint([start, first, second, end], t) {
 }
 
 function paintFlow() {
+  if (!flowPaths.length) return;
   ink.clearRect(0, 0, flowWidth, flowHeight);
   ink.fillStyle = flowPoint;
   for (const [index, { path, points }] of flowPaths.entries()) {
@@ -266,12 +266,35 @@ function paintFlow() {
 }
 
 function sizeFlow() {
+  const styles = getComputedStyle(canvas);
+  const line = styles.getPropertyValue('--flow-line').trim();
+  const point = styles.getPropertyValue('--flow-point').trim();
+  const { width, height } = canvas.getBoundingClientRect();
+  if (styles.position !== 'fixed' || !line || !point || width < 1 || height < 1) {
+    canvas.style.visibility = 'hidden';
+    flowPaths = [];
+    stopFlow();
+    return;
+  }
+
   const ratio = Math.min(window.devicePixelRatio || 1, 1.25);
-  flowWidth = canvas.clientWidth;
-  flowHeight = canvas.clientHeight;
-  canvas.width = Math.max(1, Math.round(flowWidth * ratio));
-  canvas.height = Math.max(1, Math.round(flowHeight * ratio));
-  ink.setTransform(ratio, 0, 0, ratio, 0, 0);
+  const pixelWidth = Math.round(width * ratio);
+  const pixelHeight = Math.round(height * ratio);
+  if (flowPaths.length && width === flowWidth && height === flowHeight &&
+      pixelWidth === canvas.width && pixelHeight === canvas.height &&
+      line === flowLine && point === flowPoint) return;
+
+  const starting = flowPaths.length === 0;
+  flowLine = line;
+  flowPoint = point;
+  flowWidth = width;
+  flowHeight = height;
+  canvas.width = pixelWidth;
+  canvas.height = pixelHeight;
+  ink.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+  // Invalid canvas colors leave the previous color in place. Start from transparent.
+  ink.fillStyle = 'transparent';
+  ink.strokeStyle = 'transparent';
   ink.lineWidth = 1;
   const curves = flowWidth < 640 ? flowCurves.slice(2) : flowCurves;
   flowPaths = curves.map(curve => {
@@ -284,6 +307,8 @@ function sizeFlow() {
   });
   updateScrollProgress();
   paintFlow();
+  canvas.style.removeProperty('visibility');
+  if (starting) wakeFlow(3950);
 }
 
 function advanceFlow(time) {
@@ -302,7 +327,7 @@ function advanceFlow(time) {
 }
 
 function wakeFlow(duration) {
-  if (!motionEnabled() || document.hidden) return;
+  if (!flowPaths.length || !motionEnabled() || document.hidden) return;
   flowUntil = Math.max(flowUntil, performance.now() + duration);
   if (!flowFrame) flowFrame = requestAnimationFrame(advanceFlow);
 }
@@ -316,7 +341,8 @@ function stopFlow() {
 
 if (ink && typeof Path2D !== 'undefined') {
   sizeFlow();
-  wakeFlow(3950);
+  if ('ResizeObserver' in window) new ResizeObserver(sizeFlow).observe(canvas);
+  window.addEventListener('pageshow', sizeFlow);
   window.addEventListener('resize', sizeFlow);
   window.addEventListener('scroll', () => {
     updateScrollProgress();
