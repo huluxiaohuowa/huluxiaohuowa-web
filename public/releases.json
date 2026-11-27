@@ -1,0 +1,50 @@
+{
+  "wubi-mac": {
+    "version": "0.1.41",
+    "publishedAt": "2026-11-24T13:33:41Z",
+    "url": "https://cnb.cool/huluxiaohuowa/huluxiaohuowa-web/-/releases/download/wa-wubi-v0.1.41/WA-Wubi-0.1.41.dmg"
+  },
+  "wubi-ios": {
+    "version": "1.0.12",
+    "publishedAt": "2026-11-23T18:47:02Z",
+    "url": "https://apps.apple.com/us/app/wa-%E4%BA%94%E7%AC%94/id6836243127",
+    "storefront": "us"
+  },
+  "linvell-mac": {
+    "version": "0.2.33",
+    "publishedAt": "2026-11-14T07:51:54Z",
+    "url": "https://cnb.cool/huluxiaohuowa/huluxiaohuowa-web/-/releases/download/linvell-v0.2.33/Linvell-0.2.33-universal.dmg"
+  },
+  "chem-apple": {
+    "version": "0.1.80",
+    "publishedAt": "2026-11-21T22:46:40Z",
+    "url": "https://apps.apple.com/us/app/wa-chem/id6809643025",
+    "storefront": "us"
+  },
+  "chem-deploy": {
+    "version": "0.1.79",
+    "publishedAt": "2026-11-05T02:56:40Z",
+    "url": "https://cnb.cool/huluxiaohuowa/huluxiaohuowa-web/-/releases/download/wa-chem-v0.1.79/wa-chem_deploy_0.1.79.tar.gz"
+  },
+  "chem-vos": {
+    "version": "0.1.79",
+    "publishedAt": "2026-11-05T02:56:40Z",
+    "url": "https://cnb.cool/huluxiaohuowa/huluxiaohuowa-web/-/releases/download/wa-chem-v0.1.79/wa-chem_0.1.79_pull.tar"
+  },
+  "score-ios": {
+    "version": "0.1.12",
+    "publishedAt": "2026-11-21T22:47:23Z",
+    "url": "https://apps.apple.com/cn/app/wa-score/id6814684496",
+    "storefront": "cn"
+  },
+  "dd-deploy": {
+    "version": "0.0.41",
+    "publishedAt": "2026-10-19T07:10:30Z",
+    "url": "https://cnb.cool/huluxiaohuowa/huluxiaohuowa-web/-/releases/download/wa-dd-v0.0.41/wa-dd_deploy_0.0.41.tar.gz"
+  },
+  "dd-vos": {
+    "version": "0.0.41",
+    "publishedAt": "2026-10-19T07:10:30Z",
+    "url": "https://cnb.cool/huluxiaohuowa/huluxiaohuowa-web/-/releases/download/wa-dd-v0.0.41/wa-dd_0.0.41_pull.tar"
+  }
+}
