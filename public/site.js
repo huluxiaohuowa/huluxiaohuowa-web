@@ -43,7 +43,6 @@ const translations = {
   scoreAbout: 'Turn audio into piano score drafts or write notes by hand.',
   ddAbout: 'Molecular modeling and simulation for computational drug discovery.',
   appleDevices: 'iPhone, iPad, Mac',
-  mobileApple: 'iPhone, iPad',
   server: 'Server',
   dmg: 'Download DMG',
   download: 'Download',
