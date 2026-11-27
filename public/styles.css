@@ -1,5 +1,8 @@
 /* Hallmark · theme: custom · idea: a pine-green print poster opens into a software release catalog · vibe: street print, pine, fire, precision · hero: Huowa on a ringed stage · posture: tinted dark/ink with orange accent */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: R, the orbit serves the character and the catalog stays still */
+/* Hallmark · waive 59 · the App catalog and technical focus share one continuous set of rules · the huluxiaohuowa homepage keeps the apps close to the opening illustration */
+/* Hallmark · waive 79 · the full character and orbit occupy the right side below the actions · the huluxiaohuowa introduction stays short to give the illustration its space */
+/* Hallmark · dismissed 77 · the huluxiaohuowa homepage has a compact identity, catalog and footer as requested */
 @font-face {
   font-family: "Huowa Display";
   src: url("./assets/title.woff2") format("woff2");
@@ -67,6 +70,8 @@ h1, h2 { text-wrap: balance; }
 .languages button {
   min-width: 39px;
   min-height: 32px;
+  padding-inline: 4px;
+  white-space: nowrap;
   background: var(--clear);
   border: 0;
   cursor: pointer;
@@ -262,7 +267,8 @@ html:lang(en) .section-heading h2 { font-family: var(--font-latin); }
   .hero-links { margin-top: 16px; }
   .primary { min-height: 48px; }
   .art { width: min(100%, 510px); margin: -12px auto 0; }
-  .character { width: 112%; margin-inline-start: 0; }
+  .orbit { width: 76%; }
+  .character { width: 106%; margin-inline-start: 0; }
   .catalog { padding-top: 12px; }
   .app { grid-template-columns: minmax(0, 1fr) auto; row-gap: 12px; padding: 16px 0; }
   .app-info { grid-column: 1; }
@@ -276,7 +282,10 @@ html:lang(en) .section-heading h2 { font-family: var(--font-latin); }
 @media (max-width: 375px) {
   :root { --gutter: 16px; }
   .mast { gap: 8px; }
-  .nav { gap: 8px; }
+  .brand { font-size: 15px; }
+  .brand img { width: 24px; height: 24px; }
+  .mast-line { display: none; }
+  .nav { gap: 8px; margin-inline-start: auto; font-size: 12px; }
   .release { font-size: 13px; }
 }
 
