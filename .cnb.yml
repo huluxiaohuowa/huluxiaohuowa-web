@@ -1,0 +1,41 @@
+main:
+  push:
+    - name: Deploy to EdgeOne Makers
+      git:
+        enable: false
+      stages:
+        - name: Notify Makers
+          image: cnbcool/webhook
+          settings:
+            urls:
+              - https://api.edgeone.ai/eo/pages/hook/cnb
+            method: POST
+            content_type: application/json
+            template: |
+              {
+                "repoName": "{{ CNB_REPO_NAME }}",
+                "repoUrl": "{{ CNB_REPO_URL_HTTPS }}",
+                "branch": "{{ CNB_BRANCH }}",
+                "commit": "{{ CNB_COMMIT_SHORT }}",
+                "event": "{{ CNB_EVENT }}",
+                "buildId": "{{ CNB_BUILD_ID }}",
+                "buildWebUrl": "{{ CNB_BUILD_WEB_URL }}",
+                "pipelineName": "{{ CNB_PIPELINE_NAME }}"
+              }
+  "crontab: 23 * * * *":
+    - name: Refresh public downloads
+      docker:
+        image: node:22-bookworm
+      stages:
+        - name: Update release metadata
+          script: |
+            set -eu
+            node scripts/refresh-releases.mjs
+            if git diff --quiet -- public/releases.json; then
+              exit 0
+            fi
+            git add public/releases.json
+            git -c user.name='Release metadata' -c user.email='release-bot@users.noreply.github.com' commit -m 'chore: refresh public downloads'
+            git -c credential.helper= \
+              -c 'credential.helper=!f() { if [ "$1" = get ]; then printf "username=cnb\npassword=%s\n" "$CNB_TOKEN"; fi; }; f' \
+              push "$CNB_REPO_URL_HTTPS" HEAD:refs/heads/main

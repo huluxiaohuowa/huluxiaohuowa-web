@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b15">
+  <meta name="description" content="葫芦小火娃的个人主页。浏览 WA 五笔、Linvell、WA Chem、WA Score 和 WA DD 的官网与最新下载。">
+  <link rel="canonical" href="https://huluxiaohuowa.cn/">
+  <link rel="icon" href="./assets/gourd.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="./assets/gourd.png">
+  <link rel="preload" href="./assets/title.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./site.js"></script>
+  <title>葫芦小火娃 | 个人主页</title>
+</head>
+<body id="top">
+  <a class="skip-link" href="#apps" data-i18n="skip">跳到应用目录</a>
+  <header class="mast shell">
+    <a class="brand" href="#top">
+      <img src="./assets/gourd.png" alt="" width="38" height="38">
+      <span data-i18n="brand">葫芦小火娃</span>
+    </a>
+    <span class="mast-line" aria-hidden="true"></span>
+    <nav class="nav" data-i18n-aria="nav" aria-label="主导航">
+      <a href="#apps" data-i18n="appsNav">应用</a>
+      <a href="https://cnb.cool/huluxiaohuowa">CNB</a>
+    </nav>
+    <div class="languages" role="group" aria-label="语言 / Language">
+      <button type="button" lang="zh-CN" data-language="zh" aria-pressed="true">中文</button>
+      <button type="button" lang="en" data-language="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell" aria-labelledby="identity">
+      <div class="hero-copy">
+        <h1 id="identity"><span data-i18n="heroOne">葫芦</span><span data-i18n="heroTwo">小火娃</span></h1>
+        <p data-i18n="heroLine">从五笔输入到写代码、记乐谱，我做自己也想用的工具。</p>
+        <div class="hero-links">
+          <a class="primary" href="#apps" data-i18n="browse">浏览应用</a>
+          <a class="profile-link" href="https://cnb.cool/huluxiaohuowa" data-i18n="profile">我的 CNB</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="orbit">
+          <span class="orbit-arc"></span>
+          <span class="orbit-arc"></span>
+          <span class="orbit-arc"></span>
+          <span class="sun"></span>
+        </div>
+        <div class="character">
+          <img src="./assets/huowa.webp" width="1200" height="1200" alt="" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog shell" id="apps" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <h2 id="catalog-title" data-i18n="catalog">应用与下载</h2>
+        <span aria-hidden="true"></span>
+      </div>
+      <ul class="apps">
+        <li class="app">
+          <div class="app-info">
+            <h3 data-i18n="wubiName">WA 五笔</h3>
+            <p data-i18n="wubiAbout">适用于 Mac 和 iPhone 的五笔输入法。</p>
+          </div>
+          <div class="downloads">
+            <a class="release" data-release="wubi-mac" href="https://cnb.cool/huluxiaohuowa/huluxiaohuowa-web/-/releases">
+              <span class="platform">macOS</span><span class="version"></span><time></time><span class="download-action" data-i18n="dmg">下载 DMG</span>
+            </a>
+            <a class="release" data-release="wubi-ios" href="https://apps.apple.com/app/wa-%E4%BA%94%E7%AC%94/id6836243127">
+              <span class="platform">iOS</span><span class="version"></span><time></time><span class="download-action">App Store</span>
+            </a>
+          </div>
+          <a class="official" href="https://wawubi.huluxiaohuowa.cn/" data-i18n-aria="wubiSite" aria-label="WA 五笔官网"><span data-i18n="official">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </li>
+        <li class="app">
+          <div class="app-info">
+            <h3>Linvell</h3>
+            <p data-i18n="linvellAbout">集成 Git、终端和实时预览的原生 Mac 编辑器。</p>
+          </div>
+          <div class="downloads">
+            <a class="release" data-release="linvell-mac" href="https://cnb.cool/huluxiaohuowa/huluxiaohuowa-web/-/releases">
+              <span class="platform">macOS</span><span class="version"></span><time></time><span class="download-action" data-i18n="dmg">下载 DMG</span>
+            </a>
+          </div>
+          <a class="official" href="https://linvell.huluxiaohuowa.cn/" data-i18n-aria="linvellSite" aria-label="Linvell 官网"><span data-i18n="official">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </li>
+        <li class="app">
+          <div class="app-info">
+            <h3>WA Chem</h3>
+            <p data-i18n="chemAbout">绘制、识别和整理化学结构。</p>
+          </div>
+          <div class="downloads">
+            <a class="release" data-release="chem-apple" href="https://apps.apple.com/app/wa-chem/id6809643025">
+              <span class="platform" data-i18n="appleDevices">iPhone、iPad、Mac</span><span class="version"></span><time></time><span class="download-action">App Store</span>
+            </a>
+            <a class="release" data-release="chem-vos" href="https://cnb.cool/huluxiaohuowa/huluxiaohuowa-web/-/releases">
+              <span class="platform">VOS</span><span class="version"></span><time></time><span class="download-action" data-i18n="download">下载</span>
+            </a>
+            <a class="release" data-release="chem-deploy" href="https://cnb.cool/huluxiaohuowa/huluxiaohuowa-web/-/releases">
+              <span class="platform" data-i18n="server">服务器</span><span class="version"></span><time></time><span class="download-action" data-i18n="deploy">部署包</span>
+            </a>
+          </div>
+          <a class="official" href="https://wachem.huluxiaohuowa.cn/" data-i18n-aria="chemSite" aria-label="WA Chem 官网"><span data-i18n="official">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </li>
+        <li class="app">
+          <div class="app-info">
+            <h3>WA Score</h3>
+            <p data-i18n="scoreAbout">把音频转为钢琴谱草稿，也支持手写音符。</p>
+          </div>
+          <div class="downloads">
+            <a class="release" data-release="score-ios" href="https://apps.apple.com/app/wa-score/id6814684496">
+              <span class="platform" data-i18n="mobileApple">iPhone、iPad</span><span class="version"></span><time></time><span class="download-action">App Store</span>
+            </a>
+          </div>
+          <a class="official" href="https://wascore.huluxiaohuowa.cn/" data-i18n-aria="scoreSite" aria-label="WA Score 官网"><span data-i18n="official">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </li>
+        <li class="app">
+          <div class="app-info">
+            <h3>WA DD</h3>
+            <p data-i18n="ddAbout">面向计算药物研发的分子建模与模拟工作台。</p>
+          </div>
+          <div class="downloads">
+            <a class="release" data-release="dd-vos" href="https://cnb.cool/huluxiaohuowa/huluxiaohuowa-web/-/releases">
+              <span class="platform">VOS</span><span class="version"></span><time></time><span class="download-action" data-i18n="download">下载</span>
+            </a>
+            <a class="release" data-release="dd-deploy" href="https://cnb.cool/huluxiaohuowa/huluxiaohuowa-web/-/releases">
+              <span class="platform" data-i18n="server">服务器</span><span class="version"></span><time></time><span class="download-action" data-i18n="deploy">部署包</span>
+            </a>
+          </div>
+          <a class="official" href="https://wa-dd.huluxiaohuowa.cn/" data-i18n-aria="ddSite" aria-label="WA DD 官网"><span data-i18n="official">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <span class="footer-brand"><img src="./assets/gourd.png" alt="" width="26" height="26"><span data-i18n="brand">葫芦小火娃</span></span>
+    <a href="https://cnb.cool/huluxiaohuowa/huluxiaohuowa-web" data-i18n="source">本站源码</a>
+    <a href="#top" data-i18n="top">回到顶部</a>
+  </footer>
+</body>
+</html>
