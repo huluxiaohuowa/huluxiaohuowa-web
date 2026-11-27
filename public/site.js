@@ -1,10 +1,40 @@
 const translations = {
   skip: 'Skip to apps',
   nav: 'Main navigation',
+  researchNav: 'Research',
   appsNav: 'Apps',
   heroLine: 'A few apps I’ve built.',
   browse: 'Browse apps',
-  profile: 'My CNB',
+  explore: 'Explore research',
+  researchTitle: 'Published research',
+  researchIntro: 'Two questions from published work, illustrated through the computational ideas behind them.',
+  fingerprintTitle: 'How does a computer read a molecule?',
+  fingerprintIntro: 'Fingerprints encode structural fragments as features. Models learn how those features relate to properties using labeled examples.',
+  fingerprintSteps: 'Molecular representation diagram steps',
+  moleculeStep: 'Structure',
+  encodeStep: 'Fingerprint',
+  predictStep: 'Prediction',
+  moleculeDetail: 'Atoms and bonds form a graph. Its local fragments can help describe the molecule.',
+  encodeDetail: 'Map local structures to feature bits so molecules can be compared and processed in batches.',
+  predictDetail: 'The model estimates a property of a candidate molecule. Its predictions need to be tested on independent data.',
+  screenTitle: 'From 3D clues to candidate molecules',
+  screenIntro: 'A pharmacophore captures the spatial features relevant to binding. Screening narrows the search before structural evaluation.',
+  screenSteps: 'Structure-based screening diagram steps',
+  featuresStep: 'Pharmacophore',
+  screenStep: 'Virtual screening',
+  dockStep: 'Assessment',
+  featuresDetail: 'Represent interaction features such as hydrogen bonding and hydrophobic contacts, along with their spatial arrangement.',
+  screenDetail: 'Compare molecular conformations against the 3D features to narrow the set of candidates.',
+  dockDetail: 'Use molecular docking to examine possible binding poses and prioritize candidates for experimental follow-up.',
+  workflowTitle: 'Making computational methods usable',
+  workflowIntro: 'From cheminformatics, docking, and molecular dynamics to model inference and workflow orchestration, I focus on making methods easier to run, reuse, and review.',
+  workflowSteps: 'Scientific computing workflow diagram steps',
+  inputStep: 'Prepare inputs',
+  computeStep: 'Run tasks',
+  resultStep: 'Review outputs',
+  inputDetail: 'Prepare protein, ligand, or tabular data and identify the inputs each calculation needs.',
+  computeDetail: 'Organize model inference, docking, or simulation into repeatable tasks.',
+  resultDetail: 'Keep parameters, logs, and outputs together so results from different conditions can be compared.',
   catalog: 'Apps & downloads',
   wubiName: 'WA Wubi',
   wubiAbout: 'A Wubi Chinese input method for Mac and iPhone.',
@@ -24,8 +54,6 @@ const translations = {
   chemSite: 'WA Chem website',
   scoreSite: 'WA Score website',
   ddSite: 'WA DD website',
-  focusTitle: 'Technical focus',
-  focusCopy: 'I work on AI platforms, computational drug discovery, and scientific software, with a focus on making models and workflows easier to use.',
   top: 'Back to top',
 };
 
@@ -61,7 +89,7 @@ function showReleases() {
 function setLanguage(next) {
   language = next === 'en' ? 'en' : 'zh';
   document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
-  document.title = language === 'en' ? 'huluxiaohuowa | Apps & downloads' : 'huluxiaohuowa | 个人应用';
+  document.title = language === 'en' ? 'huluxiaohuowa | Apps & research' : 'huluxiaohuowa | 个人应用与研究';
   for (const [node, chinese] of textNodes) {
     node.textContent = language === 'en' ? translations[node.dataset.i18n] : chinese;
   }
@@ -94,6 +122,25 @@ fetch('./releases.json')
   })
   .catch(() => { /* the release and App Store links in HTML stay usable */ });
 
+for (const demo of document.querySelectorAll('[data-demo]')) {
+  const buttons = [...demo.querySelectorAll('[data-step]')];
+  const nodes = [...demo.querySelectorAll('[data-node]')];
+  const details = [...demo.querySelectorAll('[data-detail]')];
+
+  function selectStep(step) {
+    buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === step)));
+    nodes.forEach((node, index) => {
+      node.classList.toggle('is-active', index === step);
+      node.classList.toggle('is-past', index < step);
+    });
+    details.forEach((detail, index) => { detail.hidden = index !== step; });
+  }
+
+  buttons.forEach((button, index) => button.addEventListener('click', () => selectStep(index)));
+  selectStep(0);
+  demo.classList.add('ready');
+}
+
 const art = document.querySelector('.art');
 const character = art.querySelector('.character');
 const orbit = art.querySelector('.orbit');
@@ -119,8 +166,8 @@ function animateArt(time) {
   const x = current.x;
   const y = current.y;
   const scroll = current.depth;
-  character.style.transform = `translate3d(${x * 28}px, ${y * 20 + scroll * 36}px, 0) rotate(${x * 4 - scroll * 3}deg)`;
-  orbit.style.transform = `translate3d(${x * -23}px, ${y * -17 + scroll * -28}px, 0) rotate(${-18 + x * 18 + scroll * 19}deg)`;
+  character.style.transform = `translate3d(${x * 52}px, ${y * 34 + scroll * 28}px, 0) rotate(${x * 10 - scroll * 3}deg)`;
+  orbit.style.transform = `translate3d(${x * -31}px, ${y * -23 + scroll * -22}px, 0) rotate(${x * 6 + scroll * 5}deg)`;
 
   const remaining = Math.abs(pointer.x - x) + Math.abs(pointer.y - y) + Math.abs(depth - scroll);
   if (remaining > .002) frame = requestAnimationFrame(animateArt);
@@ -156,11 +203,11 @@ reducedMotion.addEventListener('change', () => {
   resetPointer();
 });
 
-const catalogReveal = new IntersectionObserver(entries => {
+const reveal = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
     if (!reducedMotion.matches) entry.target.classList.add('entered');
-    catalogReveal.unobserve(entry.target);
+    reveal.unobserve(entry.target);
   }
 }, { threshold: .18 });
-for (const app of document.querySelectorAll('.app')) catalogReveal.observe(app);
+for (const section of document.querySelectorAll('.app, .research-story, .workflow')) reveal.observe(section);

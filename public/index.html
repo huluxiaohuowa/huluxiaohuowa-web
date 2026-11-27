@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b15">
-  <meta name="description" content="huluxiaohuowa 的个人应用。浏览 WA 五笔、Linvell、WA Chem、WA Score 和 WA DD 的官网与最新下载。">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="huluxiaohuowa 的个人应用、计算药物研发和 AI 科研工作流。查看研究示意与应用最新下载。">
   <link rel="canonical" href="https://huluxiaohuowa.cn/">
   <link rel="icon" href="./assets/gourd.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="./assets/gourd.png">
   <link rel="preload" href="./assets/title.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./site.js"></script>
-  <title>huluxiaohuowa | 个人应用</title>
+  <title>huluxiaohuowa | 个人应用与研究</title>
 </head>
 <body id="top">
   <a class="skip-link" href="#apps" data-i18n="skip">跳到应用目录</a>
@@ -22,6 +22,7 @@
     </a>
     <span class="mast-line" aria-hidden="true"></span>
     <nav class="nav" data-i18n-aria="nav" aria-label="主导航">
+      <a href="#research" data-i18n="researchNav">研究</a>
       <a href="#apps" data-i18n="appsNav">应用</a>
       <a href="https://cnb.cool/huluxiaohuowa">CNB</a>
     </nav>
@@ -38,7 +39,7 @@
         <p data-i18n="heroLine">一些个人开发的 App。</p>
         <div class="hero-links">
           <a class="primary" href="#apps" data-i18n="browse">浏览应用</a>
-          <a class="profile-link" href="https://cnb.cool/huluxiaohuowa" data-i18n="profile">我的 CNB</a>
+          <a class="profile-link" href="#research" data-i18n="explore">看看研究</a>
         </div>
       </div>
       <div class="art" aria-hidden="true">
@@ -52,6 +53,89 @@
           <img src="./assets/huowa.webp" width="1200" height="1200" alt="" fetchpriority="high">
         </div>
       </div>
+    </section>
+
+    <section class="research shell" id="research" aria-labelledby="research-title">
+      <div class="section-heading">
+        <h2 id="research-title" data-i18n="researchTitle">发表研究</h2>
+        <span aria-hidden="true"></span>
+      </div>
+      <p class="section-intro" data-i18n="researchIntro">从已发表的研究中选出两个问题，用示意图拆解背后的计算方法。</p>
+      <div class="research-grid">
+        <article class="research-story">
+          <h3 data-i18n="fingerprintTitle">计算机怎么读分子？</h3>
+          <p data-i18n="fingerprintIntro">分子指纹把结构片段编码为一组特征，模型再从已标注的样本中学习结构与性质的关系。</p>
+          <figure class="demo demo-fingerprint" data-demo>
+            <div class="demo-stage" aria-hidden="true">
+              <div class="diagram">
+                <div class="diagram-node" data-node="0"><div class="glyph molecule"><i></i><i></i><i></i></div></div>
+                <div class="diagram-node" data-node="1"><div class="glyph fingerprint"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                <div class="diagram-node" data-node="2"><div class="glyph predictor"><i></i><i></i><i></i><i></i></div></div>
+              </div>
+            </div>
+            <div class="demo-controls" role="group" aria-label="分子表示示意图步骤" data-i18n-aria="fingerprintSteps">
+              <button type="button" aria-pressed="true" data-step="0" data-i18n="moleculeStep">分子结构</button>
+              <button type="button" aria-pressed="false" data-step="1" data-i18n="encodeStep">指纹编码</button>
+              <button type="button" aria-pressed="false" data-step="2" data-i18n="predictStep">性质预测</button>
+            </div>
+            <figcaption aria-live="polite">
+              <span data-detail="0" data-i18n="moleculeDetail">原子与化学键构成结构图，局部片段可用来描述分子。</span>
+              <span data-detail="1" data-i18n="encodeDetail">把局部结构映射到特征位，便于比较和批量处理分子。</span>
+              <span data-detail="2" data-i18n="predictDetail">模型估计候选分子的性质，预测能力需要在独立数据上检验。</span>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="research-story">
+          <h3 data-i18n="screenTitle">从三维线索到候选分子</h3>
+          <p data-i18n="screenIntro">药效团描述与结合有关的三维特征。筛选先缩小范围，再用结构信息评估候选分子。</p>
+          <figure class="demo demo-screen" data-demo>
+            <div class="demo-stage" aria-hidden="true">
+              <div class="diagram">
+                <div class="diagram-node" data-node="0"><div class="glyph pharmacophore"><i></i><i></i><i></i></div></div>
+                <div class="diagram-node" data-node="1"><div class="glyph candidates"><i></i><i></i><i></i></div></div>
+                <div class="diagram-node" data-node="2"><div class="glyph docking"><i></i><i></i></div></div>
+              </div>
+            </div>
+            <div class="demo-controls" role="group" aria-label="结构筛选示意图步骤" data-i18n-aria="screenSteps">
+              <button type="button" aria-pressed="true" data-step="0" data-i18n="featuresStep">药效团</button>
+              <button type="button" aria-pressed="false" data-step="1" data-i18n="screenStep">虚拟筛选</button>
+              <button type="button" aria-pressed="false" data-step="2" data-i18n="dockStep">结构评估</button>
+            </div>
+            <figcaption aria-live="polite">
+              <span data-detail="0" data-i18n="featuresDetail">用氢键、疏水等相互作用特征及其空间分布描述结合线索。</span>
+              <span data-detail="1" data-i18n="screenDetail">比较分子构象与三维特征的匹配程度，缩小待评估范围。</span>
+              <span data-detail="2" data-i18n="dockDetail">用分子对接查看可能的结合姿势，为后续实验验证排序。</span>
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="workflow shell" aria-labelledby="workflow-title">
+      <div class="workflow-copy">
+        <h2 id="workflow-title" data-i18n="workflowTitle">把计算方法做成科研工具</h2>
+        <p data-i18n="workflowIntro">从化学信息学、分子对接与动力学模拟，到模型推理和工作流编排，我关注怎样让这些方法更容易操作、复用和复查。</p>
+      </div>
+      <figure class="demo demo-workflow" data-demo>
+        <div class="demo-stage" aria-hidden="true">
+          <div class="diagram">
+            <div class="diagram-node" data-node="0"><div class="glyph inputs"><i></i><i></i><i></i></div></div>
+            <div class="diagram-node" data-node="1"><div class="glyph compute"><i></i><i></i><i></i></div></div>
+            <div class="diagram-node" data-node="2"><div class="glyph outputs"><i></i><i></i><i></i></div></div>
+          </div>
+        </div>
+        <div class="demo-controls" role="group" aria-label="科研计算流程示意图步骤" data-i18n-aria="workflowSteps">
+          <button type="button" aria-pressed="true" data-step="0" data-i18n="inputStep">准备输入</button>
+          <button type="button" aria-pressed="false" data-step="1" data-i18n="computeStep">运行计算</button>
+          <button type="button" aria-pressed="false" data-step="2" data-i18n="resultStep">复查结果</button>
+        </div>
+        <figcaption aria-live="polite">
+          <span data-detail="0" data-i18n="inputDetail">整理蛋白、配体或表格数据，明确计算所需的输入。</span>
+          <span data-detail="1" data-i18n="computeDetail">将模型推理、对接或模拟编排成可重复执行的任务。</span>
+          <span data-detail="2" data-i18n="resultDetail">保留参数、日志与输出，方便比较不同条件下的结果。</span>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="catalog shell" id="apps" aria-labelledby="catalog-title">
@@ -130,13 +214,9 @@
               <span class="platform" data-i18n="server">服务器</span><span class="version"></span><time></time><span class="download-action" data-i18n="deploy">部署包</span>
             </a>
           </div>
-          <a class="official" href="https://wa-dd.fuluwa.top/" data-i18n-aria="ddSite" aria-label="WA DD 官网"><span data-i18n="official">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="official" href="http://wa-dd.huluxiaohuowa.cn" data-i18n-aria="ddSite" aria-label="WA DD 官网"><span data-i18n="official">官网</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </li>
       </ul>
-      <aside class="focus" aria-labelledby="focus-title">
-        <h2 id="focus-title" data-i18n="focusTitle">技术方向</h2>
-        <p data-i18n="focusCopy">我关注 AI 平台、计算药物研发和科研软件，喜欢把模型和计算流程做成更易用的工具。</p>
-      </aside>
     </section>
   </main>
 
