@@ -515,7 +515,7 @@ html:lang(en) .section-heading h2 { font-family: var(--font-latin); }
   .mast-line { display: none; }
   .nav { gap: 12px; margin-inline-start: auto; font-size: 12px; }
   .languages button { min-width: 26px; font-size: 12px; }
-  .release { font-size: 13px; }
+  .release { gap: 4px; padding-inline: 0; font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
