@@ -147,6 +147,7 @@ const orbit = art.querySelector('.orbit');
 const hero = document.querySelector('.hero');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const pointerMotion = matchMedia('(hover: hover) and (pointer: fine)');
+const motionEnabled = () => !reducedMotion.matches;
 const pointer = { x: 0, y: 0 };
 const current = { x: 0, y: 0, depth: 0 };
 let frame = 0;
@@ -154,7 +155,7 @@ let previousTime = 0;
 
 function animateArt(time) {
   frame = 0;
-  if (reducedMotion.matches) return;
+  if (!motionEnabled()) return;
   const delta = previousTime ? Math.min(time - previousTime, 40) : 16;
   previousTime = time;
   const ease = 1 - Math.exp(-delta / 115);
@@ -175,7 +176,7 @@ function animateArt(time) {
 }
 
 function queueArt() {
-  if (!reducedMotion.matches && !frame) frame = requestAnimationFrame(animateArt);
+  if (motionEnabled() && !frame) frame = requestAnimationFrame(animateArt);
 }
 
 function resetPointer() {
@@ -185,7 +186,7 @@ function resetPointer() {
 }
 
 art.addEventListener('pointermove', event => {
-  if (!pointerMotion.matches || reducedMotion.matches) return;
+  if (!pointerMotion.matches || !motionEnabled()) return;
   const bounds = art.getBoundingClientRect();
   pointer.x = (event.clientX - bounds.left) / bounds.width - .5;
   pointer.y = (event.clientY - bounds.top) / bounds.height - .5;
@@ -193,7 +194,7 @@ art.addEventListener('pointermove', event => {
 });
 art.addEventListener('pointerleave', resetPointer);
 window.addEventListener('scroll', queueArt, { passive: true });
-reducedMotion.addEventListener('change', () => {
+function resetArt() {
   cancelAnimationFrame(frame);
   frame = 0;
   previousTime = 0;
@@ -201,13 +202,133 @@ reducedMotion.addEventListener('change', () => {
   orbit.style.removeProperty('transform');
   Object.assign(current, { x: 0, y: 0, depth: 0 });
   resetPointer();
-});
+}
 
 const reveal = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
-    if (!reducedMotion.matches) entry.target.classList.add('entered');
+    if (motionEnabled()) entry.target.classList.add('entered');
     reveal.unobserve(entry.target);
   }
 }, { threshold: .18 });
-for (const section of document.querySelectorAll('.app, .research-story, .workflow')) reveal.observe(section);
+for (const section of document.querySelectorAll('.app, .research-story, .workflow, [data-reveal]')) reveal.observe(section);
+
+const canvas = document.querySelector('.page-flow');
+const ink = canvas.getContext('2d');
+const styles = getComputedStyle(canvas);
+const flowLine = styles.getPropertyValue('--flow-line').trim();
+const flowPoint = styles.getPropertyValue('--flow-point').trim();
+const flowCurves = [
+  [[-.08, .25], [.48, .06], [.23, .92], [1.09, .72]],
+  [[-.11, .81], [.31, .76], [.68, .08], [1.08, .25]],
+  [[.04, -.1], [-.02, .31], [.18, .57], [.08, 1.09]],
+  [[.94, -.14], [1.03, .25], [.83, .56], [.93, 1.08]],
+];
+let flowPaths = [];
+let flowWidth = 0;
+let flowHeight = 0;
+let flowFrame = 0;
+let flowUntil = 0;
+let flowTime = 0;
+let lastFlowPaint = 0;
+let scrollProgress = 0;
+
+function updateScrollProgress() {
+  const available = document.documentElement.scrollHeight - window.innerHeight;
+  scrollProgress = available > 0 ? Math.min(1, Math.max(0, window.scrollY / available)) : 0;
+}
+
+function curvePoint([start, first, second, end], t) {
+  const u = 1 - t;
+  const position = axis => u ** 3 * start[axis] + 3 * u ** 2 * t * first[axis] + 3 * u * t ** 2 * second[axis] + t ** 3 * end[axis];
+  return [position(0), position(1)];
+}
+
+function paintFlow() {
+  ink.clearRect(0, 0, flowWidth, flowHeight);
+  ink.fillStyle = flowPoint;
+  for (const [index, { path, points }] of flowPaths.entries()) {
+    ink.strokeStyle = flowLine;
+    ink.stroke(path);
+    if (!motionEnabled()) continue;
+    const position = (flowTime / (18000 + 4800 * index) + .23 * index + scrollProgress * .28) % 1;
+    const t = index % 2 ? 1 - position : position;
+    const tail = index % 2 ? Math.min(1, t + .024) : Math.max(0, t - .024);
+    const [x, y] = curvePoint(points, t);
+    ink.strokeStyle = flowPoint;
+    ink.beginPath();
+    ink.moveTo(...curvePoint(points, tail));
+    ink.quadraticCurveTo(...curvePoint(points, (t + tail) / 2), x, y);
+    ink.stroke();
+    ink.beginPath();
+    ink.arc(x, y, index % 2 ? 2.2 : 3.1, 0, Math.PI * 2);
+    ink.fill();
+  }
+}
+
+function sizeFlow() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 1.25);
+  flowWidth = canvas.clientWidth;
+  flowHeight = canvas.clientHeight;
+  canvas.width = Math.max(1, Math.round(flowWidth * ratio));
+  canvas.height = Math.max(1, Math.round(flowHeight * ratio));
+  ink.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ink.lineWidth = 1;
+  const curves = flowWidth < 640 ? flowCurves.slice(2) : flowCurves;
+  flowPaths = curves.map(curve => {
+    const points = curve.map(([x, y]) => [flowWidth * x, flowHeight * y]);
+    const [start, first, second, end] = points;
+    const path = new Path2D();
+    path.moveTo(...start);
+    path.bezierCurveTo(...first, ...second, ...end);
+    return { path, points };
+  });
+  updateScrollProgress();
+  paintFlow();
+}
+
+function advanceFlow(time) {
+  if (time >= flowUntil) {
+    flowFrame = 0;
+    lastFlowPaint = 0;
+    return;
+  }
+  if (time - lastFlowPaint >= 30) {
+    const settle = Math.min(1, (flowUntil - time) / 480);
+    if (lastFlowPaint) flowTime += Math.min(time - lastFlowPaint, 70) * settle;
+    lastFlowPaint = time;
+    paintFlow();
+  }
+  flowFrame = requestAnimationFrame(advanceFlow);
+}
+
+function wakeFlow(duration) {
+  if (!motionEnabled() || document.hidden) return;
+  flowUntil = Math.max(flowUntil, performance.now() + duration);
+  if (!flowFrame) flowFrame = requestAnimationFrame(advanceFlow);
+}
+
+function stopFlow() {
+  cancelAnimationFrame(flowFrame);
+  flowFrame = 0;
+  flowUntil = 0;
+  lastFlowPaint = 0;
+}
+
+if (ink && typeof Path2D !== 'undefined') {
+  sizeFlow();
+  wakeFlow(3950);
+  window.addEventListener('resize', sizeFlow);
+  window.addEventListener('scroll', () => {
+    updateScrollProgress();
+    wakeFlow(1100);
+  }, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopFlow();
+  });
+  reducedMotion.addEventListener('change', () => {
+    stopFlow();
+    paintFlow();
+  });
+}
+reducedMotion.addEventListener('change', resetArt);

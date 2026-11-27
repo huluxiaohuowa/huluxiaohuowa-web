@@ -29,6 +29,8 @@
   --light-grid: #5e737814;
   --workflow-surface: #dfe5e5;
   --shadow: #25383e25;
+  --flow-line: #54717c29;
+  --flow-point: #49697570;
   --clear: transparent;
   --font-body: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-display: "Huowa Display", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -42,11 +44,20 @@
 html { overflow-x: clip; scroll-behavior: smooth; }
 body {
   overflow-x: clip;
+  isolation: isolate;
   margin: 0;
   min-width: 0;
   background: var(--paper);
   color: var(--ink);
   font: 16px/1.55 var(--font-body);
+}
+.page-flow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; font: inherit; }
@@ -449,6 +460,7 @@ html:lang(en) .section-heading h2 { font-family: var(--font-latin); }
 .workflow .demo-controls button:hover, .workflow .demo-controls button[aria-pressed="true"] { background: var(--paper); }
 .research-story.entered .demo-stage, .workflow.entered .demo-stage { animation: figure-pass 850ms var(--ease-out) both; }
 .research-story:nth-child(2).entered .demo-stage { animation-delay: 135ms; }
+[data-reveal].entered { animation: copy-pass 730ms var(--ease-out) both; }
 @keyframes figure-pass {
   from { opacity: .38; transform: translate3d(0, 24px, 0) scale(.97); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
