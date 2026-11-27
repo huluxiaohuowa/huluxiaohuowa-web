@@ -1,8 +1,8 @@
-/* Hallmark · theme: custom · idea: a cobalt skate poster opens into illustrated research notes and a release index · vibe: warm paper, sharp color, scientific illustration */
+/* Hallmark · theme: custom · idea: a muted skate poster opens into illustrated research notes and a release index · vibe: warm paper, smoky blue, scientific illustration */
 /* Hallmark · pre-emit critique: the diagrams and their controls carry the research; the introductory copy stays compact. */
-/* Hallmark · waive 59 · the introduction and research index sit together · readers can reach the work without crossing an empty band */
+/* Hallmark · waive 59 · the introduction and research index sit together · readers can reach the work on the huluxiaohuowa homepage without crossing an empty band */
 /* Hallmark · waive 79 · the lower right of the hero contains the skate illustration below the last text baseline · the copy stays compact at the user's request */
-/* Hallmark · waive 81 · each gridded figure contains three custom technical glyphs with step labels · these are the requested interactive schematics */
+/* Hallmark · waive 81 · each gridded figure contains three custom technical glyphs with step labels · the huluxiaohuowa research diagrams render directly in CSS */
 @font-face {
   font-family: "Huowa Display";
   src: url("./assets/title.woff2") format("woff2");
@@ -12,23 +12,23 @@
 
 :root {
   color-scheme: light;
-  --paper: #f8f6ef;
-  --ink: #181831;
-  --muted: #515367;
-  --accent: #2926c1;
-  --cobalt: #302ce0;
-  --cobalt-deep: #201a9c;
-  --lime: #e9fc69;
-  --on-color: #f7f6ff;
-  --rule: #bfc0c9;
-  --paper-raised: #edecf9;
-  --blue-wash: #e8e7ff;
-  --chartreuse-wash: #edf1d1;
-  --blue-grid: #9d9bff38;
-  --light-grid: #3831c523;
-  --diagram-border: #f9f8ff60;
-  --shadow: #1b126c28;
-  --accent-ink: #131135;
+  --paper: #f0eee8;
+  --ink: #292d30;
+  --muted: #545e61;
+  --accent: #365160;
+  --accent-deep: #29414f;
+  --on-color: #f5f3ee;
+  --rule: #b3b8b6;
+  --paper-raised: #e1e7e6;
+  --poster: #d5dde0;
+  --poster-edge: #62757b42;
+  --poster-grid: #70868f22;
+  --track: #667f884c;
+  --cool-wash: #e2e7e6;
+  --warm-wash: #e8e3d9;
+  --light-grid: #5e737814;
+  --workflow-surface: #dfe5e5;
+  --shadow: #25383e25;
   --clear: transparent;
   --font-body: ui-sans-serif, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-display: "Huowa Display", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -104,15 +104,15 @@ h1, h2 { text-wrap: balance; }
 .hero-copy { z-index: 1; padding-block: 32px 48px; }
 .hero h1 {
   font-family: var(--font-latin);
-  font-weight: 900;
+  font-weight: 850;
   font-size: clamp(37px, 6.5vw, 100px);
   line-height: .98;
-  letter-spacing: -.084em;
+  letter-spacing: -.072em;
   width: fit-content;
   min-width: 0;
   overflow-wrap: break-word;
   margin-inline-start: .05em;
-  color: var(--accent);
+  color: var(--ink);
 }
 .hero h1 span {
   display: block;
@@ -139,14 +139,14 @@ h1, h2 { text-wrap: balance; }
   justify-content: center;
   min-height: 54px;
   padding: 12px clamp(20px, 2.7vw, 40px);
-  background: var(--cobalt);
+  background: var(--accent);
   color: var(--on-color);
   border-radius: 8px;
   font-size: clamp(15px, 1.35vw, 18px);
   font-weight: 850;
   transition: transform 180ms var(--ease-out);
 }
-.primary:hover { background: var(--cobalt-deep); transform: translateY(-2px); }
+.primary:hover { background: var(--accent-deep); transform: translateY(-2px); }
 .primary:active { transform: translateY(1px); }
 .profile-link { padding-block: 8px; border-bottom: 1px solid var(--accent); font-weight: 740; }
 .art {
@@ -164,11 +164,11 @@ h1, h2 { text-wrap: balance; }
   transform: skewY(-5deg);
   border-radius: 12px;
   background:
-    linear-gradient(var(--blue-grid) 1px, var(--clear) 1px),
-    linear-gradient(90deg, var(--blue-grid) 1px, var(--clear) 1px),
-    var(--cobalt);
+    linear-gradient(var(--poster-grid) 1px, var(--clear) 1px),
+    linear-gradient(90deg, var(--poster-grid) 1px, var(--clear) 1px),
+    var(--poster);
   background-size: 34px 34px;
-  box-shadow: 0 20px 44px var(--shadow);
+  box-shadow: 0 14px 32px var(--shadow);
   z-index: -2;
   animation: poster-pass 900ms var(--ease-out) both;
 }
@@ -180,25 +180,25 @@ h1, h2 { text-wrap: balance; }
   left: 6%;
   width: 90%;
   height: 2px;
-  background: var(--lime);
+  background: var(--track);
   transform: translateX(-15%) rotate(-23deg);
   opacity: .65;
   animation: streak-pass 1120ms 90ms var(--ease-out) both;
   transform-origin: left center;
 }
-.orbit-arc:nth-child(2) { top: 78%; left: 20%; height: 6px; animation-delay: 220ms; }
+.orbit-arc:nth-child(2) { top: 78%; left: 20%; height: 3px; animation-delay: 220ms; }
 .orbit-arc:nth-child(3) { top: 84%; left: 34%; width: 70%; animation-delay: 340ms; }
 .motion-trace {
   position: absolute;
   inset: 15% 5% 18%;
-  border: 1px solid var(--diagram-border);
+  border: 1px solid var(--poster-edge);
   transform: skewY(-5deg);
   animation: trace-pass 1100ms 180ms var(--ease-out) both;
 }
 .character { width: 94%; margin-block: -6%; }
 .character img { width: 100%; height: auto; filter: drop-shadow(12px 18px 16px var(--shadow)); animation: arrival 1350ms 95ms var(--ease-out) both; }
 @keyframes arrival {
-  0% { opacity: .06; transform: translate3d(32%, -15%, 0) rotate(26deg) scale(.9); }
+  0% { opacity: .28; transform: translate3d(32%, -15%, 0) rotate(26deg) scale(.9); }
   62% { opacity: 1; transform: translate3d(-2.5%, 2.4%, 0) rotate(-5deg) scale(1.025); }
   83% { transform: translate3d(.6%, -.85%, 0) rotate(1deg) scale(1); }
   to { opacity: 1; transform: translate3d(0, 0, 0) rotate(0) scale(1); }
@@ -217,7 +217,7 @@ h1, h2 { text-wrap: balance; }
 }
 @keyframes streak-pass {
   from { opacity: 0; transform: translateX(-42%) rotate(-23deg) scaleX(.92); }
-  50% { opacity: 1; }
+  50% { opacity: .85; }
   to { opacity: .65; transform: translateX(-15%) rotate(-23deg) scaleX(1); }
 }
 @keyframes trace-pass {
@@ -293,15 +293,15 @@ html:lang(en) .section-heading h2 { font-family: var(--font-latin); }
   min-height: clamp(150px, 14vw, 205px);
   border-radius: 12px;
   padding: 20px 0;
-  color: var(--cobalt-deep);
+  color: var(--accent-deep);
   background:
     linear-gradient(var(--stage-grid) 1px, var(--clear) 1px),
     linear-gradient(90deg, var(--stage-grid) 1px, var(--clear) 1px),
-    var(--blue-wash);
+    var(--cool-wash);
   background-size: 24px 24px;
   background-position: center;
 }
-.demo-screen .demo-stage { background-color: var(--chartreuse-wash); }
+.demo-screen .demo-stage { background-color: var(--warm-wash); }
 .diagram {
   --glyph-size: clamp(58px, 6.6vw, 89px);
   --connector-gap: calc(var(--glyph-size) + 10px);
@@ -333,7 +333,7 @@ html:lang(en) .section-heading h2 { font-family: var(--font-latin); }
   position: relative;
   transform-origin: center;
 }
-.diagram-node.is-active .glyph { color: var(--on-color); background: var(--cobalt-deep); animation: glyph-pass 530ms var(--ease-out) both; }
+.diagram-node.is-active .glyph { color: var(--on-color); background: var(--accent-deep); animation: glyph-pass 530ms var(--ease-out) both; }
 .glyph i { display: block; background: currentColor; }
 .molecule::before, .molecule::after {
   position: absolute;
@@ -430,19 +430,14 @@ html:lang(en) .section-heading h2 { font-family: var(--font-latin); }
   align-items: center;
   gap: clamp(20px, 5vw, 76px);
   padding: clamp(24px, 4vw, 56px);
-  background: var(--cobalt-deep);
-  color: var(--on-color);
+  background: var(--workflow-surface);
+  color: var(--ink);
   border-radius: 15px;
 }
 .workflow-copy h2 { font-size: clamp(30px, 4.1vw, 58px); line-height: 1.05; letter-spacing: -.056em; min-width: 0; overflow-wrap: break-word; text-wrap: pretty; }
 .workflow-copy p { margin-top: 16px; max-width: 38ch; }
-.workflow .demo-stage { --stage-grid: var(--blue-grid); background-color: var(--cobalt); color: var(--on-color); }
-.workflow .diagram-node.is-active .glyph { color: var(--accent-ink); background: var(--lime); }
-.workflow .demo-controls button { color: var(--on-color); border-bottom-color: var(--diagram-border); }
-.workflow .demo-controls button:hover { background: var(--cobalt); }
-.workflow .demo-controls button[aria-pressed="true"] { border-color: var(--lime); color: var(--lime); background: var(--cobalt-deep); }
-.workflow button:focus-visible { outline-color: var(--lime); }
-.workflow figcaption { color: var(--on-color); }
+.workflow .demo-stage { background-color: var(--poster); }
+.workflow .demo-controls button:hover, .workflow .demo-controls button[aria-pressed="true"] { background: var(--paper); }
 .research-story.entered .demo-stage, .workflow.entered .demo-stage { animation: figure-pass 850ms var(--ease-out) both; }
 .research-story:nth-child(2).entered .demo-stage { animation-delay: 135ms; }
 @keyframes figure-pass {
