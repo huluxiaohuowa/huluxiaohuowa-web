@@ -1,0 +1,18 @@
+[Unit]
+Description=Website WeChat JS-SDK signer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+LoadCredential=wechat.json:/etc/wechat-share/wechat.json
+ExecStart=/usr/bin/python3 /opt/wechat-share/wechat-share.py
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
