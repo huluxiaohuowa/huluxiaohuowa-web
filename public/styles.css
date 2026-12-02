@@ -370,6 +370,7 @@ html:lang(en) .section-heading h2 { font-family: var(--font-latin); }
 }
 .footer { display: flex; align-items: center; gap: 24px; min-height: 112px; color: var(--muted); font-size: 14px; }
 .footer-brand { margin-inline-end: auto; color: var(--ink); }
+.footer-icp { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 940px) {
   .app { grid-template-columns: minmax(0, .9fr) minmax(0, 1.55fr) auto; gap: 16px; }
@@ -410,6 +411,8 @@ html:lang(en) .section-heading h2 { font-family: var(--font-latin); }
   .nav { gap: 12px; margin-inline-start: auto; font-size: 12px; }
   .languages button { min-width: 26px; font-size: 12px; }
   .release { gap: 4px; padding-inline: 0; font-size: 13px; }
+  .footer { flex-wrap: wrap; row-gap: 8px; padding-block: 16px; }
+  .footer-icp { flex-basis: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
