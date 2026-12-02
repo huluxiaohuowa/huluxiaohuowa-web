@@ -33,15 +33,36 @@ if (/MicroMessenger/i.test(navigator.userAgent) && location.origin === new URL(h
     if (!wx) throw new Error('微信 SDK 不可用');
     wx.error(error => report(error.errMsg || '微信签名校验失败'));
     wx.ready(() => {
-      wx.updateAppMessageShareData({
+      const card = {
         title: 'huluxiaohuowa | 个人应用与研究',
         desc: '查看个人开发的 App、最新下载和计算药物研发相关研究。',
         link: homepage,
         imgUrl: homepage + 'assets/gourd.png',
+      };
+      const registerLegacyShare = error => {
+        const modernResult = error?.errMsg || '新版接口不可用';
+        if (typeof wx.onMenuShareAppMessage !== 'function') {
+          report(`${modernResult}。当前微信客户端没有旧版分享接口。`);
+          return;
+        }
+        report('已尝试注册旧版分享接口。请点右上角「发送给朋友」，查看收到的消息。');
+        wx.onMenuShareAppMessage({
+          ...card,
+          type: 'link',
+          success: () => report('旧版接口返回发送成功，请查看收到的是卡片还是文字。'),
+          fail: legacyError => report(`${modernResult}。旧版接口：${legacyError.errMsg || '调用失败'}`),
+        });
+      };
+      if (typeof wx.updateAppMessageShareData !== 'function') {
+        registerLegacyShare();
+        return;
+      }
+      wx.updateAppMessageShareData({
+        ...card,
         success: () => report('微信分享数据设置成功，请点右上角「发送给朋友」。'),
-        fail: error => report(error.errMsg || '微信分享数据设置失败'),
+        fail: registerLegacyShare,
       });
     });
-    wx.config({ ...signature, jsApiList: ['updateAppMessageShareData'] });
+    wx.config({ ...signature, jsApiList: ['updateAppMessageShareData', 'onMenuShareAppMessage'] });
   }).catch(error => report(error.message));
 }
