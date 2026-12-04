@@ -81,6 +81,8 @@ h1, h2 { text-wrap: balance; }
 .nav a { padding: 8px 0; font-weight: 650; }
 .nav a:hover, .profile-link:hover, .footer a:hover { color: var(--accent); }
 .languages { display: flex; gap: 2px; border: 1px solid var(--rule); border-radius: 8px; padding: 2px; }
+/* The brand text and the nav links never shrink: only the rule between them gives way. */
+.brand, .nav, .languages { flex: none; }
 .languages button {
   min-width: 39px;
   min-height: 32px;
@@ -150,10 +152,10 @@ h1, h2 { text-wrap: balance; }
   border-radius: 8px;
   font-size: clamp(15px, 1.35vw, 18px);
   font-weight: 700;
-  transition: background 180ms var(--ease-out);
+  transition: background 180ms var(--ease-out), transform 140ms var(--ease-out);
 }
 .primary:hover { background: var(--accent-deep); }
-.primary:active { transform: translateY(1px); }
+.primary:active { transform: scale(0.97); }
 .profile-link { padding-block: 8px; border-bottom: 1px solid var(--accent); font-weight: 740; }
 .art {
   position: relative;
@@ -379,6 +381,13 @@ html:lang(en) .section-heading h2 { font-family: var(--font-latin); }
   .downloads { grid-column: 1 / -1; }
   .release { grid-template-columns: minmax(0, 1fr) minmax(49px, .58fr) max-content max-content; padding-inline: 4px; }
   .footer { gap: 16px; min-height: 96px; }
+}
+
+@media (max-width: 430px) {
+  .mast { gap: 10px; }
+  .brand { font-size: 15px; }
+  .nav { gap: 10px; font-size: 13px; }
+  .languages button { min-width: 28px; }
 }
 
 @media (max-width: 375px) {
