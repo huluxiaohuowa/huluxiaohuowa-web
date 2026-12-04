@@ -3,7 +3,7 @@ const translations = {
   nav: 'Main navigation',
   researchNav: 'Research',
   appsNav: 'Apps',
-  heroLine: 'A few apps I’ve built.',
+  heroLine: 'I build software tools and work in computational drug discovery.',
   browse: 'Browse apps',
   explore: 'Explore research',
   researchTitle: 'Published research',
